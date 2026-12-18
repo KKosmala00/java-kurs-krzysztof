@@ -27,7 +27,10 @@ public class BankApp {
                     break;
                 case 2: deposit(owners,balances,scanner);
                     break;
-                case 3: withdraw(owners,balances,scanner);
+                case 3:
+                    if (!withdraw(owners, balances, scanner)) {
+                        System.out.println("Wypłata nie powiodła się.");
+                    }
                     break;
                 case 4: transfer(owners,balances,scanner);
                     break;
