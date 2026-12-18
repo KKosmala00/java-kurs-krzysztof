@@ -32,13 +32,12 @@ public class BankApp {
                 case 4: transfer(owners,balances,scanner);
                     break;
                 case 0: System.out.println("Dziękujemy za korzystanie z naszej aplikacji!");
-                    scanner.close();
-                    System.exit(0);
                     break;
                 default:
                     System.out.println("\nNie ma takiej opcji w menu! Wybierz poprawną liczbę!");
             }
         } while (choice != 0);
+        scanner.close();
     }
     public static void printAccounts(String[] owners, double[] balances) {
         System.out.println("============Lista dostępnych kont w banku============");
