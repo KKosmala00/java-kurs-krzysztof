@@ -4,13 +4,14 @@ import java.util.Scanner;
 
 public class BankApp {
     public static void main(String[] args) {
-        String[] owners = {"Anna", "Bartek", "Celina"};
-        double[] balances = {1000, 250, 0};
-
+        BankAccount[] accounts = {
+                new BankAccount("Anna", 1000),
+                new BankAccount("Bartek", 250),
+                new BankAccount("Celina", 0)
+        };
         Scanner scanner = new Scanner(System.in);
 
         int choice;
-
         do {
             System.out.println("\n========================MENU========================");
             System.out.println("1. Lista kont");
@@ -23,16 +24,16 @@ public class BankApp {
             choice = scanner.nextInt();
 
             switch (choice) {
-                case 1: printAccounts(owners, balances);
+                case 1: printAccounts(accounts);
                     break;
-                case 2: deposit(owners,balances,scanner);
+                case 2: deposit(accounts,scanner);
                     break;
                 case 3:
-                    if (!withdraw(owners, balances, scanner)) {
+                    if (!withdraw(accounts, scanner)) {
                         System.out.println("Wypłata nie powiodła się.");
                     }
                     break;
-                case 4: transfer(owners,balances,scanner);
+                case 4: transfer(accounts,scanner);
                     break;
                 case 0: System.out.println("Dziękujemy za korzystanie z naszej aplikacji!");
                     break;
@@ -42,22 +43,22 @@ public class BankApp {
         } while (choice != 0);
         scanner.close();
     }
-    public static void printAccounts(String[] owners, double[] balances) {
+    public static void printAccounts(BankAccount[] accounts) {
         System.out.println("============Lista dostępnych kont w banku============");
 
-        for (int i = 0; i < owners.length; i++) {
+        for (int i = 0; i < accounts.length; i++) {
             System.out.println("Numer konta: " + i +
-                    " || Właściciel: " + owners[i] +
-                    " || Saldo: " + balances[i] + " zł");
+                    " || Właściciel: " + accounts[i].getOwner() +
+                    " || Saldo: " + accounts[i].getBalance() + " zł");
         }
     }
-    public static void deposit(String[] owners, double[] balances, Scanner scanner) {
-        printAccounts(owners,balances);
+    public static void deposit(BankAccount[] accounts, Scanner scanner) {
+        printAccounts(accounts);
         System.out.println("\n=======================WPŁATA=======================");
         System.out.print("Podaj numer konta: ");
         int accountIndex = scanner.nextInt();
 
-        if (accountIndex < 0 || accountIndex >= balances.length){
+        if (accountIndex < 0 || accountIndex >= accounts.length){
             System.out.println("\nNie znaleziono konta");
             return;
         }
@@ -67,17 +68,17 @@ public class BankApp {
             System.out.println("Kwota wpłaty musi być większa niż 0!");
             return;
         }
-        balances[accountIndex] += amount;
+        accounts[accountIndex].deposit(amount);
         System.out.println("Wpłacono " + amount + " zł  || "  +
-                " saldo po wpłacie: " + balances[accountIndex] + " zł");
+                " saldo po wpłacie: " + accounts[accountIndex].getBalance() + " zł");
     }
-    public static boolean withdraw(String[] owners, double[] balances, Scanner scanner) {
-        printAccounts(owners, balances);
+    public static boolean withdraw(BankAccount[] accounts, Scanner scanner) {
+        printAccounts(accounts);
         System.out.println("\n======================WYPŁATA======================");
         System.out.print("Podaj numer konta: ");
         int accountIndex = scanner.nextInt();
 
-        if (accountIndex < 0 || accountIndex >= balances.length) {
+        if (accountIndex < 0 || accountIndex >= accounts.length) {
             System.out.println("\nNie znaleziono konta");
             return false;
         }
@@ -88,30 +89,31 @@ public class BankApp {
             System.out.println("Kwota wypłaty musi być większa niż 0!");
             return false;
         }
-        if (amount > balances[accountIndex]) {
-            System.out.println("\nBrak wystarczających środków! Dostępne saldo: " + balances[accountIndex] + " zł");
+        if (amount > accounts[accountIndex].getBalance()) {
+            System.out.println("\nBrak wystarczających środków! Dostępne saldo: " + accounts[accountIndex].getBalance() + " zł");
             return false;
         }
-        balances[accountIndex] -= amount;
+
         System.out.println("Wypłacono " + amount + " zł  || " +
-                " saldo po wypłacie: " + balances[accountIndex] + " zł");
+                " saldo po wypłacie: " + accounts[accountIndex].getBalance() + " zł");
         return true;
+
     }
 
-    public static void transfer(String[] owners, double[] balances, Scanner scanner) {
-        printAccounts(owners, balances);
+    public static void transfer(BankAccount[] accounts, Scanner scanner) {
+        printAccounts(accounts);
         System.out.println("\n======================PRZELEW======================");
 
         System.out.print("Podaj numer konta nadawcy: ");
         int fromIndex = scanner.nextInt();
-        if (fromIndex < 0 || fromIndex >= balances.length) {
+        if (fromIndex < 0 || fromIndex >= accounts.length) {
             System.out.println("Nie znaleziono konta nadawcy.");
             return;
         }
 
         System.out.print("Podaj numer konta odbiorcy: ");
         int toIndex = scanner.nextInt();
-        if (toIndex < 0 || toIndex >= balances.length) {
+        if (toIndex < 0 || toIndex >= accounts.length) {
             System.out.println("Nie znaleziono konta odbiorcy.");
             return;
         }
@@ -128,19 +130,21 @@ public class BankApp {
             return;
         }
 
-        if (amount > balances[fromIndex]) {
-            System.out.println("Brak wystarczających środków na koncie " + owners[fromIndex] +
-                    "! Dostępne saldo: " + balances[fromIndex] + " zł");
+        BankAccount fromAccount = accounts[fromIndex];
+        BankAccount toAccount = accounts[toIndex];
+
+        if (!fromAccount.withdraw(amount)) {
+            System.out.println("Brak wystarczających środków na koncie " + accounts[fromIndex] +
+                    "! Dostępne saldo: " + accounts[fromIndex] + " zł");
             return;
         }
 
-        balances[fromIndex] -= amount;
-        balances[toIndex] += amount;
+        toAccount.deposit(amount);
 
-        System.out.println("Przelano " + amount + " zł od " + owners[fromIndex] +
-                " do " + owners[toIndex] + ".");
-        System.out.println("Nowe saldo (" + owners[fromIndex] + "): " + balances[fromIndex] + " zł");
-        System.out.println("Nowe saldo (" + owners[toIndex] + "): " + balances[toIndex] + " zł");
+        System.out.println("Przelano " + amount + " zł od " + accounts[fromIndex] +
+                " do " + accounts[toIndex] + ".");
+        System.out.println("Nowe saldo (" + accounts[fromIndex] + "): " + accounts[fromIndex] + " zł");
+        System.out.println("Nowe saldo (" + accounts[toIndex] + "): " + accounts[toIndex] + " zł");
     }
 
 }
