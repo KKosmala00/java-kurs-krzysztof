@@ -4,12 +4,20 @@ public class BankAccount {
     private final String owner;
     private double balance;
     private int operationCount;
+    private int ID;
+    private static int accounstnumbers = 1000;
 
 
     public BankAccount(String owner, double balance, int operationCount) {
+        accounstnumbers++;
+        this.ID = accounstnumbers;
         this.owner = owner;
         this.balance = balance;
         this.operationCount = operationCount;
+    }
+
+    public int getID() {
+        return ID;
     }
     public int getOperationCount() {
         return operationCount;

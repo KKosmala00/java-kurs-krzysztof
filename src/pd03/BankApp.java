@@ -42,7 +42,7 @@ public class BankApp {
         System.out.println("============Lista dostępnych kont w banku============");
 
         for (int i = 0; i < accounts.length; i++) {
-            System.out.println("Numer konta: " + i +
+            System.out.println("Numer konta: " + accounts[i].getID() +
                     " || Właściciel: " + accounts[i].getOwner() +
                     " || Saldo: " + accounts[i].getBalance() + " zł" +
                     " || Operacje: " + accounts[i].getOperationCount());
