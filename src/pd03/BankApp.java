@@ -7,7 +7,8 @@ public class BankApp {
         BankAccount[] accounts = {
                 new BankAccount("Anna", 1000,0),
                 new BankAccount("Bartek", 250,0),
-                new BankAccount("Celina", 0,0)
+                new BankAccount("Celina", 0,0),
+                new BankAccount("Daria")
         };
         Scanner scanner = new Scanner(System.in);
         int choice;

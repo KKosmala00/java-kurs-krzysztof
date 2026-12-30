@@ -15,6 +15,9 @@ public class BankAccount {
         this.balance = balance;
         this.operationCount = operationCount;
     }
+    public BankAccount(String owner){
+        this(owner,0,0);
+    }
 
     public int getID() {
         return ID;
