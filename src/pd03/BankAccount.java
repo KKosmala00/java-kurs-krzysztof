@@ -5,20 +5,25 @@ public class BankAccount {
     private double balance;
     private int operationCount;
     private int ID;
-    private static int accounstnumbers = 1000;
+
+    private static int accounstCount = 1000;
 
 
     public BankAccount(String owner, double balance, int operationCount) {
-        accounstnumbers++;
-        this.ID = accounstnumbers;
+        accounstCount++;
+        this.ID = accounstCount;
         this.owner = owner;
         this.balance = balance;
         this.operationCount = operationCount;
     }
+
     public BankAccount(String owner){
         this(owner,0,0);
     }
 
+    public static int getAccounstCount() {
+        return accounstCount - 1000;
+    }
     public int getID() {
         return ID;
     }

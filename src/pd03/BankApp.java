@@ -41,6 +41,7 @@ public class BankApp {
     }
     public static void printAccounts(BankAccount[] accounts) {
         System.out.println("============Lista dostępnych kont w banku============");
+        System.out.println("Ilość kont w banku: " + BankAccount.getAccounstCount());
 
         for (int i = 0; i < accounts.length; i++) {
             System.out.println("Numer konta: " + accounts[i].getID() +
